@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $g_{m,n}$ be the number of dominating subsets of the $m\\times n$ grid graph $P_m\\square P_n$ (a set dominates if every vertex is in it or has a neighbour in it). For all positive integers $a,b,M,N$, $g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$. When $M<a$ or $N<b$ the exponent is $0$ and the bound reads $g_{M,N}\\ge1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source: \"A set $S$ of vertices of a finite simple graph dominates the graph if\n-- each vertex is in $S$ or has a neighbor in $S$.\"\ndef wishpool_dominates {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ v : V, v ∈ S ∨ ∃ u ∈ S, G.Adj v u\n\n-- Source: \"$\\ds(H)$ for the number of all dominating subsets of $H$\".\nnoncomputable def wishpool_domCount {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  {S : Finset V | wishpool_dominates G S}.ncard\n\n-- Source: $g_{m,n}=\\ds(P_m\\square P_n)$.\nnoncomputable def wishpool_g (m n : ℕ) : ℕ :=\n  wishpool_domCount (SimpleGraph.boxProd (SimpleGraph.pathGraph m) (SimpleGraph.pathGraph n))\n\n-- Lemma (Block injection): g_{M,N} ≥ g_{a,b}^{⌊M/a⌋⌊N/b⌋} for all positive a,b,M,N.\n-- (ℕ division here is exactly the floor ⌊M/a⌋ of the source.)\ndef wishpool_target_prop : Prop :=\n  ∀ a b M N : ℕ, 0 < a → 0 < b → 0 < M → 0 < N →\n    wishpool_g a b ^ ((M / a) * (N / b)) ≤ wishpool_g M N\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d40a9bd6f0742b46ca87871383b6e33ab1630a00",
+  "reading": {
+    "en": {
+      "contribution": "Tile the large grid by as many disjoint blocks of the size of the small rectangle as fit, their number being the product of the integer parts of the two ratios of side lengths, choose a dominating set of the block grid independently in each block, and put nothing in the leftover cells. Since edges between blocks only help domination, the union dominates the big grid, and distinct choices give distinct sets. This gives the existence of the growth rate defined as the supremum, over all finite rectangles, of the logarithm of the count divided by the area.",
+      "credit": "Haobo Ma and Wenlin Zhang (this note); the paper treats it as a standard block argument.",
+      "motivation": "Supermultiplicativity of counts under tiling is the standard route to the existence of a growth rate as a supremum over finite rectangles.",
+      "statement": "Let $g_{m,n}$ be the number of dominating subsets of the $m\\times n$ grid graph $P_m\\square P_n$ (a set dominates if every vertex is in it or has a neighbour in it). For all positive integers $a,b,M,N$, $g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$. When $M<a$ or $N<b$ the exponent is $0$ and the bound reads $g_{M,N}\\ge1$.",
+      "title": "Block injection: grid counts are supermultiplicative"
+    },
+    "zh": {
+      "contribution": "把大网格划分为尽可能多个互不相交、与小矩形同尺寸的块,块数为两组边长之比的整数部分之积,在每块中独立选取该块网格的支配集,剩余格点不取。块间的边只会有助于支配,故并集支配大网格,且不同选择给出不同集合。由此得到增长率的存在性,该增长率定义为所有有限矩形上计数的对数除以面积的上确界。",
+      "credit": "Haobo Ma 与 Wenlin Zhang(本文);文中将其视为标准的分块论证。",
+      "motivation": "计数在分块下的超乘性是把增长率表示为有限矩形上确界的标准途径。",
+      "statement": "设 $g_{m,n}$ 为 $m\\times n$ 网格图 $P_m\\square P_n$ 的支配子集个数(每个顶点在集合中或有邻点在集合中)。对所有正整数 $a,b,M,N$,有 $g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$。当 $M<a$ 或 $N<b$ 时指数为 $0$,不等式即 $g_{M,N}\\ge1$。",
+      "title": "分块单射:网格计数的超乘性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062652-7FCC-BlockInjectionGridCountsAreSupermultiplicative",
+  "review_scope": {
+    "boundary_cases": "If $M<a$ or $N<b$ the exponent is $0$ and the bound reads $g_{M,N}\\ge1$ (the full vertex set), which the source explicitly includes.",
+    "correspondence": {
+      "conclusion": "$g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$.",
+      "correspondence": "Lemma 3 states g_{M,N} ≥ g_{a,b}^{⌊M/a⌋⌊N/b⌋} for all positive integers a,b,M,N; the Lean `∀ a b M N, 0 < a → 0 < b → 0 < M → 0 < N → g a b ^ ((M / a) * (N / b)) ≤ g M N` uses ℕ division, which equals the floor for positive divisors. The grid definition is the source's P_M□P_N, and the boundary case M<a or N<b (exponent 0, bound g ≥ 1) is included exactly as in the source proof.",
+      "definitions": "$g_{m,n}=\\operatorname{d}(P_m\\square P_n)$, the number of dominating sets of the $m\\times n$ grid graph.",
+      "hypotheses": "$a,b,M,N\\ge1$.",
+      "reviewer": "site-review-7gwEcSlMkM2BvzjUcimPCz_rOfFEnz-Tf8_WLjNUvX8",
+      "scope": "Original curated target direct-2c5cb02e405f30bc3ca14df5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $g_{m,n}$ be the number of dominating subsets of the $m\\times n$ grid graph $P_m\\square P_n$ (a set dominates if every vertex is in it or has a neighbour in it). For all positive integers $a,b,M,N$, $g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$. When $M<a$ or $N<b$ the exponent is $0$ and the bound reads $g_{M,N}\\ge1$."
+    },
+    "dependencies": "None (direct injection by independent block choices).",
+    "domains": "$a,b,M,N$ positive integers.",
+    "nonvacuity": "E.g. $a=b=1$, $M=N=2$: $g_{2,2}\\ge g_{1,1}^4=1$; nontrivial when $a\\le M$, $b\\le N$.",
+    "preparer": "site-publication-d40a9bd6f0742b46ca87871383b6e33ab1630a00",
+    "reviewer": "site-review-7gwEcSlMkM2BvzjUcimPCz_rOfFEnz-Tf8_WLjNUvX8",
+    "source_sha256": "643622da9f1b7c86e3b43d5ae61fae909931e33e4875c240890cc535aab7eaed",
+    "target_digest": "b83f4c520737ae2c56eec045d9e7cad2875e033ab543f6b7d5c937e18c1192a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 119–122",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang (this note); the paper treats it as a standard block argument.",
+    "revision": "d40a9bd6f0742b46ca87871383b6e33ab1630a00",
+    "sha256": "643622da9f1b7c86e3b43d5ae61fae909931e33e4875c240890cc535aab7eaed"
+  },
+  "source_digest": "643622da9f1b7c86e3b43d5ae61fae909931e33e4875c240890cc535aab7eaed",
+  "sources": {
+    "README.md": {
+      "sha256": "643622da9f1b7c86e3b43d5ae61fae909931e33e4875c240890cc535aab7eaed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source: \"A set $S$ of vertices of a finite simple graph dominates the graph if\n-- each vertex is in $S$ or has a neighbor in $S$.\"\ndef wishpool_dominates {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ v : V, v ∈ S ∨ ∃ u ∈ S, G.Adj v u\n\n-- Source: \"$\\ds(H)$ for the number of all dominating subsets of $H$\".\nnoncomputable def wishpool_domCount {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  {S : Finset V | wishpool_dominates G S}.ncard\n\n-- Source: $g_{m,n}=\\ds(P_m\\square P_n)$.\nnoncomputable def wishpool_g (m n : ℕ) : ℕ :=\n  wishpool_domCount (SimpleGraph.boxProd (SimpleGraph.pathGraph m) (SimpleGraph.pathGraph n))\n\n-- Lemma (Block injection): g_{M,N} ≥ g_{a,b}^{⌊M/a⌋⌊N/b⌋} for all positive a,b,M,N.\n-- (ℕ division here is exactly the floor ⌊M/a⌋ of the source.)\ndef wishpool_target_prop : Prop :=\n  ∀ a b M N : ℕ, 0 < a → 0 < b → 0 < M → 0 < N →\n    wishpool_g a b ^ ((M / a) * (N / b)) ≤ wishpool_g M N\n",
+    "state": "preparing",
+    "target_digest": "b83f4c520737ae2c56eec045d9e7cad2875e033ab543f6b7d5c937e18c1192a3"
+  },
+  "target_id": "proposition"
+}
