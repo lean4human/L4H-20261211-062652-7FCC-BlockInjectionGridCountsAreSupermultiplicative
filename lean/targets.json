@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062652-7FCC-BlockInjectionGridCountsAreSupermultiplicative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $g_{m,n}$ be the number of dominating subsets of the $m\\times n$ grid graph $P_m\\square P_n$ (a set dominates if every vertex is in it or has a neighbour in it). For all positive integers $a,b,M,N$, $g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$. When $M<a$ or $N<b$ the exponent is $0$ and the bound reads $g_{M,N}\\ge1$.",
+          "title": "Block injection: grid counts are supermultiplicative",
+          "value": "Supermultiplicativity of counts under tiling is the standard route to the existence of a growth rate as a supremum over finite rectangles.\n\nTile the large grid by as many disjoint blocks of the size of the small rectangle as fit, their number being the product of the integer parts of the two ratios of side lengths, choose a dominating set of the block grid independently in each block, and put nothing in the leftover cells. Since edges between blocks only help domination, the union dominates the big grid, and distinct choices give distinct sets. This gives the existence of the growth rate defined as the supremum, over all finite rectangles, of the logarithm of the count divided by the area."
+        },
+        "zh": {
+          "statement": "设 $g_{m,n}$ 为 $m\\times n$ 网格图 $P_m\\square P_n$ 的支配子集个数(每个顶点在集合中或有邻点在集合中)。对所有正整数 $a,b,M,N$,有 $g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$。当 $M<a$ 或 $N<b$ 时指数为 $0$,不等式即 $g_{M,N}\\ge1$。",
+          "title": "分块单射:网格计数的超乘性",
+          "value": "计数在分块下的超乘性是把增长率表示为有限矩形上确界的标准途径。\n\n把大网格划分为尽可能多个互不相交、与小矩形同尺寸的块,块数为两组边长之比的整数部分之积,在每块中独立选取该块网格的支配集,剩余格点不取。块间的边只会有助于支配,故并集支配大网格,且不同选择给出不同集合。由此得到增长率的存在性,该增长率定义为所有有限矩形上计数的对数除以面积的上确界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 119–122",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang (this note); the paper treats it as a standard block argument.",
+        "revision": "d40a9bd6f0742b46ca87871383b6e33ab1630a00",
+        "sha256": "643622da9f1b7c86e3b43d5ae61fae909931e33e4875c240890cc535aab7eaed"
+      },
+      "state": "preparing",
+      "target_digest": "b83f4c520737ae2c56eec045d9e7cad2875e033ab543f6b7d5c937e18c1192a3"
+    }
+  }
 }
