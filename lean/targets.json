@@ -24,6 +24,30 @@
           "value": "计数在分块下的超乘性是把增长率表示为有限矩形上确界的标准途径。\n\n把大网格划分为尽可能多个互不相交、与小矩形同尺寸的块,块数为两组边长之比的整数部分之积,在每块中独立选取该块网格的支配集,剩余格点不取。块间的边只会有助于支配,故并集支配大网格,且不同选择给出不同集合。由此得到增长率的存在性,该增长率定义为所有有限矩形上计数的对数除以面积的上确界。"
         }
       },
+      "review": {
+        "boundary_cases": "If $M<a$ or $N<b$ the exponent is $0$ and the bound reads $g_{M,N}\\ge1$ (the full vertex set), which the source explicitly includes.",
+        "correspondence": {
+          "conclusion": "$g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$.",
+          "correspondence": "Lemma 3 states g_{M,N} ≥ g_{a,b}^{⌊M/a⌋⌊N/b⌋} for all positive integers a,b,M,N; the Lean `∀ a b M N, 0 < a → 0 < b → 0 < M → 0 < N → g a b ^ ((M / a) * (N / b)) ≤ g M N` uses ℕ division, which equals the floor for positive divisors. The grid definition is the source's P_M□P_N, and the boundary case M<a or N<b (exponent 0, bound g ≥ 1) is included exactly as in the source proof.",
+          "definitions": "$g_{m,n}=\\operatorname{d}(P_m\\square P_n)$, the number of dominating sets of the $m\\times n$ grid graph.",
+          "hypotheses": "$a,b,M,N\\ge1$.",
+          "reviewer": "site-review-7gwEcSlMkM2BvzjUcimPCz_rOfFEnz-Tf8_WLjNUvX8",
+          "scope": "Original curated target direct-2c5cb02e405f30bc3ca14df5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $g_{m,n}$ be the number of dominating subsets of the $m\\times n$ grid graph $P_m\\square P_n$ (a set dominates if every vertex is in it or has a neighbour in it). For all positive integers $a,b,M,N$, $g_{M,N}\\ge g_{a,b}^{\\lfloor M/a\\rfloor\\lfloor N/b\\rfloor}$. When $M<a$ or $N<b$ the exponent is $0$ and the bound reads $g_{M,N}\\ge1$."
+        },
+        "dependencies": "None (direct injection by independent block choices).",
+        "domains": "$a,b,M,N$ positive integers.",
+        "evidence": {
+          "audit_sha256": "72a53c878485ddedb9df162484dbe579827a164a29e54141c5aaa60b41630ade",
+          "owner_pull_request": 1,
+          "proposal_sha256": "677ab4df634554e397f89465b52c8012ac1c3661636bf2350125ce05d43e7cb4"
+        },
+        "nonvacuity": "E.g. $a=b=1$, $M=N=2$: $g_{2,2}\\ge g_{1,1}^4=1$; nontrivial when $a\\le M$, $b\\le N$.",
+        "preparer": "site-publication-d40a9bd6f0742b46ca87871383b6e33ab1630a00",
+        "reviewer": "site-review-7gwEcSlMkM2BvzjUcimPCz_rOfFEnz-Tf8_WLjNUvX8",
+        "source_sha256": "643622da9f1b7c86e3b43d5ae61fae909931e33e4875c240890cc535aab7eaed",
+        "target_digest": "b83f4c520737ae2c56eec045d9e7cad2875e033ab543f6b7d5c937e18c1192a3"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d40a9bd6f0742b46ca87871383b6e33ab1630a00",
         "sha256": "643622da9f1b7c86e3b43d5ae61fae909931e33e4875c240890cc535aab7eaed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b83f4c520737ae2c56eec045d9e7cad2875e033ab543f6b7d5c937e18c1192a3"
     }
   }
